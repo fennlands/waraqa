@@ -1,0 +1,19 @@
+services:
+  waraqa:
+    image: ghcr.io/fennlands/waraqa:latest
+    container_name: waraqa
+    volumes:
+      - waraqa:/data
+      # Optional: save a copy of each issue to your library app's folder
+      #- /path/to/your/library/waraqa:/library
+    # Optional: ask for a password
+    #environment:
+    #  - WARAQA_PASSWORD=choose-something
+    ports:
+      - "8423:8423"
+    # Docker's standard network, which NAS firewalls usually allow
+    network_mode: bridge
+    restart: unless-stopped
+volumes:
+  waraqa:
+    name: waraqa

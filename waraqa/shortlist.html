@@ -1,0 +1,20 @@
+<template>
+<div style="font-family: Crimson, Amiri, Georgia, serif; font-size: 18px; line-height: 1.4; color: #111">
+<div style="max-width: 820px; margin: 0 auto; padding: 28px 16px 0"></div>
+<div class="top"><div style="max-width: 820px; margin: 0 auto; padding: 0 16px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 10px; border-bottom: 1px solid #111"><h1 class="ttl" style="margin: 0; font-family: Cardo, Georgia, serif; font-weight: 700; line-height: 1.1">Shortlist</h1><div style="display: flex; align-items: center; gap: 16px"><a href="/" onClick="{{ cancel }}" style="padding: 9px 0">Cancel</a><button type="button" class="go" disabled="{{ saving }}" onClick="{{ save }}">Save</button></div></div><div style="display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid #c9c8c2"><span style="color: #5c5c58"><bdi>{{ name }}</bdi><span class="lg">, prints {{ prints }}</span></span><span role="status" style="color: {{ tone }}">{{ sum }}</span></div></div></div>
+<div style="max-width: 820px; margin: 0 auto; padding: 8px 16px 48px">
+<main><sc-if value="{{ wrong }}"><p role="alert" class="bad">{{ wrong }}</p></sc-if>
+<sc-for list="{{ groups }}" as="g"><section style="margin-bottom: 14px">
+<div style="display: flex; align-items: center; gap: 14px; padding: 13px 0"><div style="flex: 1; min-width: 0"><h2 style="margin: 0; padding: 0; border: 0; font-size: 21px">{{ g.title }}</h2></div></div>
+<div style="border-top: 1px solid #c9c8c2"><sc-for list="{{ g.items }}" as="s"><div style="display: flex; gap: 14px; border-bottom: 1px solid #e4e3de"><label class="pickrow" style="flex: 1; min-width: 0; display: flex; gap: 14px; margin: 0; padding: 12px 0; cursor: pointer">
+<input type="checkbox" aria-label="{{ s.title }}" checked="{{ s.on }}" onChange="{{ s.pick }}" style="margin-top: 1px">
+<span dir="{{ s.dir }}" style="min-width: 0; flex: 1"><span style="display: block; line-height: 1.25; font-size: 19.5px"><a href="{{ s.link }}" target="_blank" rel="noopener" class="t" style="color: {{ s.ink }}">{{ s.title }}</a></span><span style="display: block; color: #5c5c58; font-size: 16.5px; line-height: 1.3">{{ s.meta }}</span><span style="display: block; margin-top: 4px; line-height: 1.35; color: #5c5c58">{{ s.about }}</span></span>
+</label></div></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; padding-top: 4px"><sc-if value="{{ g.more }}"><button type="button"  onClick="{{ g.grow }}">Show more</button><span style="color: #5c5c58; margin-left: -8px">{{ g.left }}</span></sc-if><sc-if value="{{ g.long }}"><button type="button"  onClick="{{ g.cut }}">Show fewer</button></sc-if></div>
+</section></sc-for>
+<sc-if value="{{ differs }}"><div style="border-top: 1px solid #c9c8c2; padding-top: 6px"><button type="button"  onClick="{{ reset }}">Reset to original picks</button></div></sc-if>
+</main>
+</div>
+</div>
+</template>
+<div id="app"></div>

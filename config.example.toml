@@ -1,0 +1,228 @@
+# Waraqa: every setting, explained.
+# The settings that are used are in config.toml, beside your issues. Most people never need to open
+# either: the pages do the same thing. This is one issue on its own. With several, config.toml has an
+# [app] part for what they share (timezone, port, build_on_start, build_minutes_before, extra_output_dir)
+# and an [[issue]] for each, with [[issue.section]], [[issue.section.source]] and [[issue.signal]].
+
+[paper]
+name = "The Daily"
+# The paper's main language: "en" (English) or "ar" (Arabic). Stories always print in the
+# language they were written in.
+language = "en"
+# A second one, if you read news in two languages; "" = none. The cover then uses alt_name
+# when its story is in this language ("" = always the first name).
+second_language = ""
+alt_name = ""
+timezone = ""                 # for example "Europe/London"; empty = not chosen yet (UTC)
+ready_by = "07:00"            # the paper is printed shortly before this time
+build_minutes_before = 20
+every = "day"                 # or "week" with weekdays = ["friday"], "month" with month_day = 1,
+                              # or "days" with every_days = 3 and first_day = "2027-01-04"
+reading_minutes = 30          # roughly how long each issue takes to read
+max_article_minutes = 15      # longer pieces go to In Brief (0 = no limit)
+min_article_words = 300       # shorter pieces go to In Brief
+max_briefs = 8                # headlines on the In Brief page
+briefs_per_source = 3         # most In Brief headlines from any one source
+max_age_hours = 30            # ignore stories older than this
+candidates_per_source = 15    # how far down each feed to look before choosing
+
+# How stories are picked: "automatic", "shortlist" (ready some days before, for you to change)
+# or "everything" (newest first, up to article_limit).
+method = "automatic"
+shortlist_days = 7
+article_limit = 30            # 0 = no limit
+topics = []                   # favoured: "Design", or your own with its words: "Coffee: roast, espresso"
+                              # (yours are also kept in saved_topics, in [app], so that every paper can use them;
+                              # words you leave out are kept in saved_words; suggestions you removed are in
+                              # hidden_topics and hidden_words. Text to remove, in Settings, is in saved_junk and
+                              # hidden_junk)
+weight_topics = 40
+weight_taste = 0              # shortlists only: how much it's like what you tick there and save in Readeck
+# With Readeck connected in Settings, an issue can have a section for each of your labels instead:
+#   sections_from = "readeck"      readeck_unread = true       readeck_saved = "last", "days" or "any"
+#   readeck_days = 30              readeck_first = "newest"    labels = ["Design", "Other"]    labels_out = []
+
+# How stories are chosen (proportions). For each source the paper looks at its latest
+# stories and prints the best, not simply the newest:
+#   editors  - how high the publication placed it: its position on the front page
+#              (featured_url), or in the feed when ordered = true or kind = "page"
+#   coverage - how many of your other sources and comparison feeds carry the same story
+#   fresh    - how recent it is
+weight_editors = 45
+weight_coverage = 40
+weight_fresh = 15
+# "classic" goes source by source, one story each in turn, until the reading time is used.
+# "shares" gives each section part of the reading time (share = 20 on a [[section]] means 20%)
+# and fills it with that section's best stories.
+selection = "classic"
+# An event is printed once, and not again within this many days unless something new has
+# happened. 0 allows next-day repeats.
+repeat_days = 2
+# The cover prefers a story in this language when one has a photo: "en", "ar",
+# or "" for whichever story is strongest.
+lead_lang = ""
+# Contents and In Brief are headed in the main language. "ar" or "en" picks the other one;
+# "cover" follows the cover story.
+headings = ""
+# Your reader's screen in pixels, width x height. The cover and photos are made for it.
+screen = "1404x1872"
+# The cover's date: "day" (16 DECEMBER), or "month" (Jan 2027), for a monthly.
+cover_date = "day"
+# Stories whose headlines contain any of these are never printed.
+skip_titles = ["live:", "– live", "- live", "live updates", "as it happened", "what we know", "quiz",
+               "in pictures", "photos:", "video:", "watch:", "podcast", "crossword", "مباشر", "بالصور", "فيديو"]
+
+# The same by kind: "sport", "opinion", "video", "live", "quizzes", "podcasts", or words of your own.
+leave_out = []
+
+keep_editions = 7             # older issues are deleted (0 = keep them all)
+justify = false               # true = justified text
+build_on_start = true         # after a restart, print the last issue if it was missed
+port = 8423
+extra_output_dir = ""         # also copy each issue to this folder (see docker-compose.yml)
+
+# ── Sections and sources ─────────────────────────────────────────────
+# Printed in this order. A section can have max = 3: at most three articles from it.
+#
+# Every source needs a name and a url. Optional:
+#   max = 2                 most full articles per issue
+#   lang = "en"             "en", "ar", or "auto" to work it out
+#   fulltext = "never"      headlines and summaries only: they go to In Brief
+#   fulltext = "feed"       full articles only when the feed itself has them; pages aren't fetched
+#   briefs = 1              most In Brief headlines (0 = none)
+#   max_age_hours = 48      instead of the paper-wide limit
+#   ordered = true          the feed lists its most important stories first
+#   featured_url = "…"      the publication's front page, to see what its editors promote; without it,
+#                           the site's home page is used when it shows at least three of the stories
+#   skip = ["/sport/"]      leave out links containing any of these
+#   leave_out = ["opinion"] leave out a kind of story, or a word, as above
+#   introduce_as = "…"      for a site that refuses Waraqa: the name to give it instead
+#   title_suffix = " | News" an ending the site adds to its headlines, to take off
+#   only = "water, river"   keep only stories with one of these words
+#   include = ["/world/"]   keep only links containing one of these
+#   kind = "page"           for a site without a feed: read article links off the page itself;
+#                           link_pattern picks them out, also_urls adds more pages
+#   name_ar = "…"           the name printed on Arabic stories (name_en on English ones);
+#                           a section can have these too
+
+# This one prints full articles from publications that invite others to republish them, or
+# that already put the whole article in their feed. The others give headlines and summaries for
+# In Brief (fulltext = "never"). Before changing that, see what the publisher's terms allow.
+
+[[section]]
+name = "World"
+
+  [[section.source]]
+  name = "The Intercept"
+  url = "https://theintercept.com/feeds/"
+  fulltext = "feed"
+  featured_url = "https://theintercept.com/"
+  max_age_hours = 72
+
+  [[section.source]]
+  name = "Global Voices"
+  url = "https://globalvoices.org/feed/"
+  max_age_hours = 120         # publishes a story or two a day
+
+  [[section.source]]
+  name = "BBC News"
+  url = "https://feeds.bbci.co.uk/news/world/rss.xml"
+  fulltext = "never"
+  skip = ["/live/", "/videos/", "/audio/", "/sounds/"]
+
+  [[section.source]]
+  name = "The Guardian"
+  url = "https://www.theguardian.com/international/rss"
+  fulltext = "never"
+  ordered = true
+  skip = ["/live/", "/video/", "/gallery/", "/audio/", "/crosswords/", "/football/", "/sport/",
+          "/lifeandstyle/", "/music/", "/food/", "/culture/", "/fashion/", "/travel/", "/books/",
+          "/film/", "/tv-and-radio/", "/stage/", "/games/"]
+
+[[section]]
+name = "Politics"
+
+  [[section.source]]
+  name = "The Conversation"
+  url = "https://theconversation.com/topics/geopolitics-4230/articles.atom"
+  max_age_hours = 120         # publishes a few pieces a week
+
+  [[section.source]]
+  name = "ProPublica"
+  url = "https://www.propublica.org/feeds/propublica/main"
+  max_age_hours = 120
+
+  [[section.source]]
+  name = "Axios"
+  url = "https://api.axios.com/feed/top/"
+  fulltext = "feed"
+  ordered = true
+
+[[section]]
+name = "Economy"
+
+  [[section.source]]
+  name = "The Conversation Business"
+  url = "https://theconversation.com/us/business/articles.atom"
+  max = 1
+  max_age_hours = 240
+
+  [[section.source]]
+  name = "CNBC"
+  url = "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+  fulltext = "never"
+  briefs = 2
+  skip = ["/video/"]
+
+[[section]]
+name = "Technology"
+
+  [[section.source]]
+  name = "The Markup"
+  url = "https://themarkup.org/feeds/rss.xml"
+  fulltext = "feed"
+  max = 1
+  max_age_hours = 336         # publishes a few pieces a month
+
+  [[section.source]]
+  name = "Ars Technica"
+  url = "https://feeds.arstechnica.com/arstechnica/index"
+  fulltext = "never"
+  briefs = 2
+
+[[section]]
+name = "Nature"
+
+  [[section.source]]
+  name = "Mongabay"
+  url = "https://news.mongabay.com/feed/"
+  max_age_hours = 72
+
+  [[section.source]]
+  name = "Inside Climate News"
+  url = "https://insideclimatenews.org/feed/"
+  max = 1
+  max_age_hours = 72
+
+# ── Comparison feeds ────────────────────────────────────────────────
+# Never printed. Their headlines only show how widely a story is being covered.
+
+[[signal]]
+name = "Google News"
+url = "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"
+lang = "en"
+
+[[signal]]
+name = "Google News World"
+url = "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en"
+lang = "en"
+
+[[signal]]
+name = "Reuters"
+url = "https://news.google.com/rss/search?q=when:24h+site:reuters.com&ceid=US:en&hl=en-US&gl=US"
+lang = "en"
+
+[[signal]]
+name = "AP"
+url = "https://flipboard.com/@associatedpress/top-stories-u7govdf1z.rss"
+lang = "en"

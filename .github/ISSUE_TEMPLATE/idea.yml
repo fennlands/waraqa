@@ -1,0 +1,9 @@
+name: An idea
+description: A source, a feature, a change to the design
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and what would it do for you?
+    validations:
+      required: true

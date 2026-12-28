@@ -1,0 +1,60 @@
+# Runs the tests, then installs Waraqa the way a new user would and prints a real issue.
+name: check
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"        # Mondays: have any of the starting sources changed?
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq libfribidi0 && pip install -q -r requirements.txt
+      - run: sh tests/run.sh
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start it as the README says
+        run: |
+          docker build -q -t ghcr.io/fennlands/waraqa:latest .
+          docker compose up -d --pull never
+      - name: Nothing prints by itself; Print now makes the first issue
+        run: |
+          python3 tests/first_visit.py http://localhost:8423
+          curl -fs localhost:8423/report | sed -n '/<textarea/,/<\/textarea/p'
+          curl -fs localhost:8423/opds | grep -q '\.epub'
+      - name: Every source should have given something
+        run: |
+          curl -fs localhost:8423/report | grep -q 'Feeds that failed: none'
+      - name: The pages open, and the EPUB is sound
+        run: |
+          for p in / /settings /settings/file /report; do curl -fs -o /dev/null localhost:8423$p; done
+          docker cp waraqa:/data/issues/the-daily/editions /tmp/editions && pip install -q lxml && python3 tests/check_epub.py /tmp/editions/*.epub
+      - name: Updates kept in the data folder run, and a broken one is undone
+        run: sh tests/package.sh
+      - name: Replacing the package keeps settings and issues
+        run: |
+          docker compose down && docker compose up -d --pull never && sleep 15
+          curl -fs localhost:8423/opds | grep -q '\.epub'
+  arm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: The package builds and starts on ARM (Raspberry Pi, many NASes)
+        run: |
+          docker buildx build --platform linux/arm64 --load -t arm .
+          docker run --rm --platform linux/arm64 arm python -c "import trafilatura, waraqa.server; from waraqa.cover import RAQM; assert RAQM; print('ARM ok')"

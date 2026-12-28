@@ -1,0 +1,18 @@
+<template>
+<div style="font-family: Crimson, Amiri, Georgia, serif; font-size: 18px; line-height: 1.4; color: #111">
+<div style="max-width: 1000px; margin: 0 auto; padding: 28px 16px 0"></div>
+<div class="top"><div style="max-width: 1000px; margin: 0 auto; padding: 0 16px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 10px; border-bottom: 1px solid #111"><h1 class="ttl" style="margin: 0; font-family: Cardo, Georgia, serif; font-weight: 700; line-height: 1.1" dir="auto">{{ name }}</h1><div style="display: flex; align-items: center; gap: 16px"><a href="{{ back }}" style="padding: 9px 0">Back</a></div></div></div></div>
+<div style="max-width: 1000px; margin: 0 auto; padding: 26px 16px 48px">
+<main style="max-width: 720px">
+<h2 style="margin: 0; padding: 0; border: 0; font-size: 32px; line-height: 1.15">What was left out</h2>
+<div style="color: #5c5c58; line-height: 1.3; margin-top: 3px">{{ when }}</div>
+<sc-for list="{{ sections }}" as="g"><h3 style="margin: 30px 0 0; padding-bottom: 7px; border-bottom: 1px solid #111; font: 700 21px/1.25 Cardo, Georgia, serif" dir="auto">{{ g.title }}</h3>
+<sc-for list="{{ g.sources }}" as="x"><section style="border-bottom: 1px solid #c9c8c2"><div style="display: flex; align-items: center; gap: 14px; padding: 11px 0"><div style="flex: 1; min-width: 0"><div style="font-size: 20px; line-height: 1.25"><bdi>{{ x.name }}</bdi></div><div style="color: #5c5c58; font-size: 16.5px; line-height: 1.3">{{ x.sum }}</div></div><sc-if value="{{ x.any }}"><button type="button" aria-label="{{ x.word }} {{ x.name }}" aria-expanded="{{ x.open }}" onClick="{{ x.flip }}">{{ x.word }}</button></sc-if></div>
+<sc-if value="{{ x.shown }}"><ul style="list-style: none; margin: 0 0 14px; padding: 0"><sc-for list="{{ x.stories }}" as="s"><li style="padding: 8px 0; border-top: 1px solid #e4e3de"><div dir="auto" style="line-height: 1.3"><a class="t" href="{{ s.link }}">{{ s.title }}</a></div><div style="color: #5c5c58; font-size: 16.5px; line-height: 1.3">{{ s.why }}</div></li></sc-for><sc-if value="{{ x.rest }}"><li style="padding: 8px 0; border-top: 1px solid #e4e3de; color: #5c5c58">{{ x.rest }}</li></sc-if></ul></sc-if></section></sc-for></sc-for>
+<sc-if value="{{ briefs }}"><h3 style="margin: 30px 0 0; padding-bottom: 7px; border-bottom: 1px solid #111; font: 700 21px/1.25 Cardo, Georgia, serif">In Brief</h3>
+<p style="margin: 11px 0 0">{{ briefs }}<br><span style="color: #5c5c58; font-size: 16.5px">{{ from }}</span></p></sc-if>
+</main>
+</div>
+</div>
+</template>
+<div id="app"></div>

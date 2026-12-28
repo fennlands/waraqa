@@ -1,0 +1,6 @@
+requests>=2.31,<3
+lxml>=5.0,<7
+lxml_html_clean>=0.4,<1
+Pillow>=10.1,<13
+trafilatura>=2.0,<3
+tzdata
