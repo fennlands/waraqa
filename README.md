@@ -46,8 +46,7 @@ You need a NAS, home server, Raspberry Pi or computer (64-bit) that runs [Docker
 
 3. Open `http://localhost:8423`. From now on, Waraqa is in Docker Desktop under **Containers**.
 
-The computer has to be awake, with Docker running, to print your papers and send them to your reader. If it
-was off or asleep at the time, the paper is printed once it's back. On your reader, use the computer's
+To automatically print an issue, the computer has to be awake, with Docker running. Otherwise, the paper is printed once it's back. On your reader, use the computer's
 IP address instead of `localhost`.
 
 ### Then
