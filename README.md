@@ -88,7 +88,9 @@ This will work on any reader that opens EPUBs. I suggest [KOReader](https://kore
 - In an article, tap the section name at the top, or the ■ at the end, to go back to the contents.
 - Tap the source name to open the original article online.
 
-## How it picks stories
+## Content
+
+### How it picks stories
 
 Each story gets a score from three things, and you decide which count more:
 
@@ -102,31 +104,33 @@ printed once, however many sources cover it.
 To see how an issue was made, open it and press **Why these stories?** From there, **What was left out**
 shows the rest, and the reason for each.
 
-## Full articles and headlines
+### Full articles and headlines
 
 Some sources print in full. Others start as headlines, because not every publisher allows full copies.
 You can change that for each one.
 
 Some sites refuse apps like this one. Waraqa then prints their headlines, through Google News.
 
-## Readeck
+### Readeck
 
 If you save articles in [Readeck](https://readeck.org), connect it in **Settings**. You can print what you
 saved as a paper of its own, with a section for each of your labels, or add it as a source to any other paper.
 Waraqa only reads from it.
 
-## Update
+## Info
+
+### Update
 
 In **Settings**, press **Check for an update**, then **Update now**. Your settings and issues stay.
 Some updates have to be installed from Docker instead; the page tells you when, and how.
 
-## If something goes wrong
+### If something goes wrong
 
 **What was left out** shows which sources couldn't be read.
 For anything else, open **Report a problem** at the foot of **Settings** and paste what it shows into a
 [new issue](https://github.com/fennlands/waraqa/issues/new/choose).
 
-## Please share Waraqa, not your issues
+### Please share Waraqa, not your issues
 
 Your issues contain full articles, which belong to the people who wrote them. They're for your own
 reading. If you like a publication, subscribe to it.
